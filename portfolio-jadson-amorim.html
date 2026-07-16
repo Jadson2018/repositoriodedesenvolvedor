@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadson Costa de Amorim — Desenvolvedor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<style>
+  :root{
+    --bg:#0B1E2D;
+    --bg-alt:#0F2A3D;
+    --card:#123048;
+    --card-border:#1F425C;
+    --sand:#F2EBDD;
+    --coral:#FF6B4A;
+    --teal:#59D3C4;
+    --text:#EDE8DC;
+    --muted:#8FA6B8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--coral);color:var(--bg);}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,30,45,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--teal);}
+  .logo span{color:var(--muted);}
+  nav ul{display:flex;gap:28px;list-style:none;font-family:'JetBrains Mono',monospace;font-size:13px;}
+  nav a{text-decoration:none;color:var(--muted);transition:color .2s;}
+  nav a:hover{color:var(--sand);}
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  header.hero{
+    padding:120px 0 90px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;color:var(--coral);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:"●";font-size:9px;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+  h1.name{font-size:clamp(38px,6vw,64px);line-height:1.05;color:var(--sand);}
+  h1.name em{font-style:normal;color:var(--teal);}
+  .role{
+    margin-top:18px;font-size:19px;color:var(--muted);max-width:560px;
+  }
+  .terminal{
+    margin-top:44px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:10px;
+    overflow:hidden;
+    max-width:620px;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.5);
+  }
+  .terminal .bar{
+    display:flex;gap:7px;padding:12px 16px;
+    background:var(--bg-alt);border-bottom:1px solid var(--card-border);
+  }
+  .terminal .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#FF6B4A;}.dot.y{background:#E8C468;}.dot.g{background:#59D3C4;}
+  .terminal .body{padding:20px 22px;font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--sand);}
+  .terminal .body .muted{color:var(--muted);}
+  .terminal .body .out{color:var(--teal);}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--coral);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:2px;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ROUTE / SIGNATURE DIVIDER */
+  .route{
+    position:relative;height:70px;max-width:920px;margin:0 auto;
+  }
+  .route svg{width:100%;height:100%;display:block;}
+
+  section{padding:64px 0;}
+  .section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px;}
+  .section-head .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--coral);
+    border:1px solid var(--coral);border-radius:999px;padding:4px 12px;white-space:nowrap;
+  }
+  .section-head h2{font-size:30px;color:var(--sand);}
+
+  /* SOBRE */
+  .about-text{max-width:680px;color:var(--muted);font-size:16px;}
+  .about-text strong{color:var(--sand);font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    background:var(--card);border:1px solid var(--card-border);color:var(--sand);
+    padding:7px 14px;border-radius:6px;
+  }
+
+  /* EXPERIENCIA - boarding pass style card */
+  .pass{
+    display:flex;background:var(--card);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;
+    position:relative;
+  }
+  .pass::before{
+    content:"";position:absolute;left:82%;top:0;bottom:0;width:0;
+    border-left:2px dashed var(--card-border);
+  }
+  .pass-main{padding:30px 34px;flex:1;}
+  .pass-stub{
+    width:18%;min-width:110px;background:var(--bg-alt);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:13px;text-align:center;padding:16px 8px;gap:6px;
+  }
+  .pass-stub .yrs{font-size:20px;font-weight:600;color:var(--sand);}
+  .pass-time{font-family:'JetBrains Mono',monospace;color:var(--coral);font-size:12.5px;margin-bottom:8px;}
+  .pass-role{font-size:19px;color:var(--sand);font-family:'Fraunces',serif;font-weight:600;margin-bottom:4px;}
+  .pass-org{color:var(--muted);font-size:14px;margin-bottom:16px;}
+  .pass ul{list-style:none;color:var(--muted);font-size:14.5px;display:grid;gap:8px;}
+  .pass ul li::before{content:"→ ";color:var(--teal);font-family:'JetBrains Mono',monospace;}
+
+  /* PROJETO - Samatour destaque */
+  .project-card{
+    background:linear-gradient(160deg,#123048 0%, #0F2A3D 100%);
+    border:1px solid var(--card-border);border-radius:16px;
+    padding:40px;position:relative;overflow:hidden;
+  }
+  .project-card::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    background:radial-gradient(circle,var(--teal) 0%,transparent 70%);opacity:.12;
+  }
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;}
+  .project-name{font-size:28px;color:var(--sand);}
+  .project-slogan{font-family:'Fraunces',serif;font-style:italic;color:var(--teal);font-size:16px;margin-top:6px;}
+  .badge{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--coral);color:var(--bg);
+    padding:5px 12px;border-radius:999px;font-weight:600;white-space:nowrap;
+  }
+  .project-desc{color:var(--muted);margin-top:20px;max-width:600px;font-size:15.5px;}
+  .route-mini{margin-top:30px;display:flex;align-items:center;gap:0;flex-wrap:wrap;}
+  .stop{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--sand);
+    background:var(--bg-alt);border:1px solid var(--card-border);padding:8px 14px;border-radius:8px;
+  }
+  .stop.active{border-color:var(--teal);color:var(--teal);}
+  .stop.next{border-color:var(--coral);color:var(--coral);border-style:dashed;}
+  .connector{width:26px;height:1px;background:var(--card-border);margin:0 4px;}
+
+  /* FORMACAO */
+  .edu-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:34px;
+  }
+  .edu-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+  .edu-course{font-size:19px;color:var(--sand);font-family:'Fraunces',serif;font-weight:600;}
+  .edu-inst{color:var(--muted);font-size:14.5px;}
+  .edu-since{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:13px;}
+  .grid-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .grid-tags span{
+    font-size:12.5px;font-family:'JetBrains Mono',monospace;color:var(--muted);
+    border:1px solid var(--card-border);padding:5px 11px;border-radius:6px;
+  }
+
+  /* CONTATO */
+  footer{padding:70px 0 50px;border-top:1px solid var(--card-border);margin-top:40px;}
+  .contact-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px;}
+  .contact-item{
+    flex:1;min-width:220px;background:var(--card);border:1px solid var(--card-border);
+    border-radius:12px;padding:22px;text-decoration:none;transition:border-color .2s, transform .2s;
+  }
+  .contact-item:hover{border-color:var(--teal);transform:translateY(-3px);}
+  .contact-label{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+  .contact-value{font-size:16px;color:var(--sand);margin-top:6px;font-weight:500;}
+  .copyright{margin-top:50px;color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;}
+
+  @media(max-width:640px){
+    nav ul{gap:14px;font-size:11px;}
+    .pass{flex-direction:column;}
+    .pass::before{display:none;}
+    .pass-stub{width:100%;flex-direction:row;justify-content:center;gap:10px;padding:12px;}
+    .project-top{flex-direction:column;}
+    header.hero{padding:90px 0 60px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor, .eyebrow::before{animation:none;}
+  }
+
+  .hero-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    flex:1;
+    min-width:320px;
+}
+
+.hero-photo{
+    width:300px;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-photo img{
+    width:280px;
+    height:280px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid var(--teal);
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.tech-stack{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:24px;
+}
+
+.tech-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:8px;
+    padding:10px 16px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--sand);
+}
+
+.tech-item i{
+    font-size:22px;
+    color:var(--teal);
+}
+
+.project-screen{
+    margin-top:40px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+.project-screen .bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 18px;
+    background:var(--bg-alt);
+    border-bottom:1px solid var(--card-border);
+}
+
+.project-screen .dot{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+}
+
+.project-screen .red{
+    background:#ff5f57;
+}
+
+.project-screen .yellow{
+    background:#febc2e;
+}
+
+.project-screen .green{
+    background:#28c840;
+}
+
+.project-screen img{
+    display:block;
+    width:100%;
+}
+
+.project-actions{
+    margin-top:30px;
+    display:flex;
+    gap:16px;
+}
+
+.btn-project{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 24px;
+    background:var(--coral);
+    color:var(--bg);
+    text-decoration:none;
+    border-radius:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.btn-project:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(255,107,74,.35);
+}
+
+/* ===========================
+   SKILLS
+=========================== */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:22px;
+}
+
+.skill-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:24px;
+    transition:.25s;
+}
+
+.skill-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--teal);
+}
+
+.skill-card h3{
+    color:var(--teal);
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.skill-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.skill-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 12px;
+    border-radius:8px;
+    background:var(--bg-alt);
+    border:1px solid var(--card-border);
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--sand);
+}
+
+.skill-item i{
+    font-size:18px;
+    color:var(--teal);
+}
+
+/* ===========================
+   GITHUB
+=========================== */
+
+.github-card{
+
+    background:linear-gradient(135deg,#111827,#0B1E2D);
+
+    border:1px solid var(--card-border);
+
+    border-radius:18px;
+
+    padding:40px;
+
+    text-align:center;
+
+}
+
+.github-card i{
+
+    font-size:70px;
+
+    color:white;
+
+}
+
+.github-card h3{
+
+    margin:25px 0 15px;
+
+    font-size:32px;
+
+    color:var(--sand);
+
+}
+
+.github-card p{
+
+    max-width:650px;
+
+    margin:auto;
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+}
+
+.github-button{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:35px;
+
+    padding:16px 30px;
+
+    border-radius:10px;
+
+    background:white;
+
+    color:#111;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.github-button:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.solution-image{
+
+    width:100%;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    margin-bottom:18px;
+
+    border:1px solid var(--card-border);
+
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">jadson<span>.dev</span></div>
+    <ul>
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#experiencia">experiência</a></li>
+      <li><a href="#projeto">projeto</a></li>
+      <li><a href="#formacao">formação</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#services">services</a></li>
+      <li><a href="#tiapps">parcerias</a></li>
+      <li><a href="#github">github</a></li>
+      <li><a href="#contato">contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">disponível para novas oportunidades</div>
+    <h1 class="name">Jadson Costa<br>de <em>Amorim</em></h1>
+    <p class="role">Desenvolvedor de soluções digitais e estudante de Ciência da Computação. Desenvolvo sites, sistemas web, produtos digitais e MVPs, além de atuar com inovação, transformação digital e soluções empresariais. Fundador da Samatour e parceiro da TiApps, ajudo empresas e empreendedores a transformar ideias em soluções tecnológicas.</p>
+
+    <div class="terminal">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="body">
+        <div><span class="muted">$</span> whoami</div>
+        <div class="out">&gt; desenvolvedor full-stack &amp; fundador @ Samatour</div>
+        <div style="margin-top:10px;"><span class="muted">$</span> cat stack.txt</div>
+        <div class="out">&gt; front-end · back-end · APIs · estruturas de dados</div>
+        <div style="margin-top:10px;"><span class="muted">$</span> ./proximo_destino.sh<span class="cursor"></span></div>
+      </div>
+    </div>
+</header>
+
+<div class="route">
+  <svg viewBox="0 0 920 70" preserveAspectRatio="none">
+    <line x1="0" y1="35" x2="920" y2="35" stroke="#1F425C" stroke-width="1.5" stroke-dasharray="2 8"/>
+    <circle cx="60" cy="35" r="4" fill="#59D3C4"/>
+    <circle cx="460" cy="35" r="4" fill="#FF6B4A"/>
+    <circle cx="860" cy="35" r="4" fill="#59D3C4"/>
+  </svg>
+</div>
+
+<main class="wrap">
+
+  <section id="sobre">
+    <div class="section-head"><span class="tag">01 — perfil</span><h2>Sobre</h2></div>
+    <p class="about-text">
+      Sou <strong>desenvolvedor</strong> e estudante de <strong>Ciência da Computação na Universidade Federal do Espírito Santo</strong>,
+      com conhecimento em linguagens de programação, engenharia de software, estruturas de dados e boas práticas de desenvolvimento.
+      Também possuo experiência prática em uma empresa de tecnologia, onde atuei como estagiário por dois anos,
+      participando ativamente de testes, sprints e reuniões semanais.
+    </p>
+    <div class="chips">
+      <span class="chip">Front-end</span>
+      <span class="chip">Back-end</span>
+      <span class="chip">APIs</span>
+      <span class="chip">Estrutura de dados</span>
+      <span class="chip">Engenharia de software</span>
+      <span class="chip">Testes de software</span>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="section-head"><span class="tag">02 — trajetória</span><h2>Experiência</h2></div>
+    <div class="pass">
+      <div class="pass-main">
+        <div class="pass-time">SET/2021 — SET/2023</div>
+        <div class="pass-role">Estagiário de Desenvolvimento</div>
+        <div class="pass-org">Fatto Consultoria e Sistemas</div>
+        <ul>
+          <li>Desenvolvimento de novas telas (front-end)</li>
+          <li>Correção de problemas e bugs</li>
+          <li>Implementação de novas funcionalidades</li>
+          <li>Execução de testes</li>
+          <li>Implementação de APIs (back-end)</li>
+        </ul>
+      </div>
+      <div class="pass-stub">
+        <div class="yrs">2</div>
+        <div>anos de<br>estágio</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeto">
+    <div class="section-head"><span class="tag">03 — em destaque</span><h2>Projetos</h2></div>
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Plataforma Samatour</div>
+          <div class="project-slogan">Plataforma para divulgação de experiências turísticas</div>
+        </div>
+        <span class="badge">Plataforma de turismo</span>
+      </div>
+      <p class="project-desc">
+        Plataforma de divulgação de experiências turísticas pelo Brasil, criada e desenvolvida por mim.
+        A Samatour conecta viajantes a experiências, agências e operadores de turismo.
+      </p>
+    <div class="tech-stack">
+
+    <div class="tech-item">
+        <i class="devicon-laravel-original"></i>
+        <span>Laravel</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-bootstrap-plain"></i>
+        <span>Bootstrap</span>
+    </div>
+    
+    <div class="tech-item">
+        <i class="devicon-html5-plain"></i>
+        <span>HTML5</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-css3-plain"></i>
+        <span>CSS3</span>
+    </div>
+
+    <div class="tech-item">
+        <i class="devicon-mysql-original"></i>
+        <span>SQL</span>
+    </div>
+
+    </div>
+    <div class="project-screen">
+
+    <div class="bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+    </div>
+
+    <img src="imagens/samatour-screen.png" alt="Samatour">
+    </div>
+    <div class="project-actions">
+    <a href="https://samatour.com.br" target="_blank" class="btn-project">
+        Ver projeto →
+    </a>
+    </div>
+    </div>
+    <div class="project-card">
+
+    <div class="project-top">
+
+        <div>
+            <div class="project-name">Maria Viana Crochê</div>
+            <div class="project-slogan">
+                Site institucional da marca de artesanato Maria Viana
+            </div>
+        </div>
+
+        <span class="badge">Website</span>
+
+    </div>
+
+    <p class="project-desc">
+
+        Desenvolvimento de um website para a marca Maria Viana Crochê,
+        criada para divulgar peças artesanais produzidas manualmente.
+        O projeto tem como objetivo fortalecer a presença digital da marca,
+        apresentar o catálogo de produtos e facilitar o contato com clientes.
+
+    </p>
+
+    <div class="tech-stack">
+
+
+        <div class="tech-item">
+            <i class="devicon-html5-plain"></i>
+            <span>HTML5</span>
+        </div>
+
+        <div class="tech-item">
+            <i class="devicon-css3-plain"></i>
+            <span>CSS3</span>
+        </div>
+
+        <div class="tech-item">
+            <i class="devicon-javascript-plain"></i>
+            <span>JavaScript</span>
+        </div>
+
+    </div>
+
+    <div class="project-screen">
+
+        <div class="bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+        </div>
+
+        <!-- coloque um print do site -->
+        <img src="imagens/sitemariaviana.png" alt="Maria Viana Crochê">
+    </div>
+    <div class="project-actions">
+    <a href="" target="_blank" class="btn-project">
+        Ver projeto →
+    </a>
+    </div>
+
+</div>
+<div class="project-card">
+
+    <div class="project-top">
+
+        <div>
+            <div class="project-name">Task Manager</div>
+            <div class="project-slogan">
+                Sistema desenvolvido para processo seletivo
+            </div>
+        </div>
+
+        <span class="badge">Aplicação Web</span>
+
+    </div>
+
+    <p class="project-desc">
+
+        Aplicação desenvolvida durante o processo seletivo da Fatto
+        Consultoria e Sistemas. O sistema permite cadastrar, editar,
+        concluir e remover tarefas, demonstrando conhecimentos em
+        desenvolvimento web, organização de código, banco de dados e
+        implementação de operações CRUD.
+
+    </p>
+
+    <div class="tech-stack">
+
+        <div class="tech-item">
+            <i class="devicon-laravel-original"></i>
+            <span>Laravel</span>
+        </div>
+
+        <div class="tech-item">
+            <i class="devicon-mysql-original"></i>
+            <span>MySQL</span>
+        </div>
+
+        <div class="tech-item">
+            <i class="devicon-html5-plain"></i>
+            <span>HTML</span>
+        </div>
+
+        <div class="tech-item">
+            <i class="devicon-css3-plain"></i>
+            <span>CSS</span>
+        </div>
+
+        <div class="tech-item">
+            <i class="devicon-bootstrap-plain"></i>
+            <span>Bootstrap</span>
+        </div>
+
+
+    </div>
+
+    <div class="project-screen">
+
+        <div class="bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+        </div>
+
+        <!-- print do sistema -->
+        <img src="imagens/paginalistar.png" alt="Sistema de Tarefas">
+
+    </div>
+
+    <div class="project-actions">
+
+        <a href="https://github.com/Jadson2018/listar"
+           class="btn-project"
+           target="_blank">
+
+            Ver código →
+
+        </a>
+
+    </div>
+
+</div>
+  </section>
+
+  <section id="formacao">
+    <div class="section-head"><span class="tag">04 — base</span><h2>Formação</h2></div>
+    <div class="edu-card">
+      <div class="edu-top">
+        <div>
+          <div class="edu-course">Bacharelado em Ciência da Computação</div>
+          <div class="edu-inst">Universidade Federal do Espírito Santo</div>
+        </div>
+        <div class="edu-since">desde 2017</div>
+      </div>
+      <div class="grid-tags">
+        <span>Engenharia de software</span>
+        <span>Programação funcional e estruturada</span>
+        <span>Programação orientada a objetos</span>
+        <span>Estrutura de dados</span>
+        <span>Inteligência artificial</span>
+        <span>Computação gráfica</span>
+        <span>Engenharia de requisitos</span>
+        <span>Computação paralela e distribuída</span>
+        <span>Teoria da computação</span>
+        <span>Banco de dados</span>
+        <span>Segurança da informação</span>
+        <span>Gerência de projetos</span>
+        <span>Arquitetura de computadores</span>
+        <span>Redes</span>
+        <span>Sistemas operacionais</span>
+        <span>Análise e projeto de algoritmos</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+
+<div class="section-head">
+
+<span class="tag">05 — conhecimentos</span>
+
+<h2>Conhecimentos Técnicos</h2>
+
+</div>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+
+<h3>Front-end</h3>
+
+<div class="skill-list">
+
+<div class="skill-item"><i class="devicon-html5-plain"></i>HTML5</div>
+
+<div class="skill-item"><i class="devicon-css3-plain"></i>CSS3</div>
+
+<div class="skill-item"><i class="devicon-javascript-plain"></i>JavaScript</div>
+
+<div class="skill-item"><i class="devicon-react-original"></i>React</div>
+
+<div class="skill-item"><i class="devicon-angularjs-plain"></i>Angular</div>
+
+<div class="skill-item"><i class="devicon-bootstrap-plain"></i>Bootstrap</div>
+
+</div>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Back-end</h3>
+
+<div class="skill-list">
+
+<div class="skill-item"><i class="devicon-laravel-original"></i>Laravel</div>
+
+<div class="skill-item"><i class="devicon-php-plain"></i>PHP</div>
+
+<div class="skill-item"><i class="devicon-nodejs-plain"></i>APIs REST</div>
+
+<div class="skill-item"><i class="devicon-git-plain"></i>Git</div>
+
+</div>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Linguagens</h3>
+
+<div class="skill-list">
+
+<div class="skill-item"><i class="devicon-c-plain"></i>C</div>
+
+<div class="skill-item"><i class="devicon-java-plain"></i>Java</div>
+
+<div class="skill-item"><i class="devicon-python-plain"></i>Python</div>
+
+<div class="skill-item"><i class="devicon-javascript-plain"></i>JavaScript</div>
+
+<div class="skill-item"><i class="devicon-php-plain"></i>PHP</div>
+
+</div>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Banco de Dados</h3>
+
+<div class="skill-list">
+
+<div class="skill-item"><i class="devicon-mysql-original"></i>MySQL</div>
+
+<div class="skill-item"><i class="devicon-mysql-original"></i>SQL</div>
+
+<div class="skill-item">Modelagem</div>
+
+<div class="skill-item">Banco de Dados</div>
+
+</div>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Engenharia de Software</h3>
+
+<div class="skill-list">
+
+<div class="skill-item">POO</div>
+
+<div class="skill-item">Estrutura de Dados</div>
+
+<div class="skill-item">Arquitetura</div>
+
+<div class="skill-item">Scrum</div>
+
+<div class="skill-item">Git</div>
+
+<div class="skill-item">Testes</div>
+
+</div>
+
+</div>
+
+<div class="skill-card">
+
+<h3>Ferramentas</h3>
+
+<div class="skill-list">
+
+<div class="skill-item"><i class="devicon-github-original"></i>GitHub</div>
+
+<div class="skill-item"><i class="devicon-git-plain"></i>Git</div>
+
+<div class="skill-item"><i class="devicon-vscode-plain"></i>VS Code</div>
+
+<div class="skill-item"><i class="devicon-linux-plain"></i>Linux</div>
+
+<div class="skill-item"><i class="devicon-figma-plain"></i>Figma</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+    <div class="section-head">
+        <span class="tag">06 — serviços</span>
+        <h2>Serviços</h2>
+    </div>
+
+    <p class="about-text">
+        Atuo no desenvolvimento de soluções digitais para empresas,
+        empreendedores e organizações. Desde a validação de uma ideia
+        até a implantação de um sistema em produção, posso ajudar em
+        diferentes etapas do seu projeto.
+    </p>
+
+    <div class="skills-grid">
+
+        <!-- Desenvolvimento -->
+
+        <div class="skill-card">
+
+            <h3>Desenvolvimento de Software</h3>
+
+            <ul class="service-list">
+                <li>Sites institucionais</li>
+                <li>Landing Pages</li>
+                <li>Sistemas Web</li>
+                <li>APIs REST</li>
+                <li>Desenvolvimento sob medida</li>
+            </ul>
+
+        </div>
+
+        <!-- Manutenção -->
+
+        <div class="skill-card">
+
+            <h3>Manutenção e Evolução</h3>
+
+            <ul class="service-list">
+                <li>Correção de bugs</li>
+                <li>Implementação de novas funcionalidades</li>
+                <li>Atualização de sistemas existentes</li>
+                <li>Melhoria de desempenho</li>
+                <li>Refatoração de código</li>
+                <li>Modernização de aplicações</li>
+            </ul>
+
+        </div>
+
+        <!-- MVP -->
+
+        <div class="skill-card">
+
+            <h3>Produtos Digitais e MVPs</h3>
+
+            <ul class="service-list">
+                <li>Levantamento de requisitos</li>
+                <li>Definição do MVP</li>
+                <li>Prototipação</li>
+                <li>Desenvolvimento da primeira versão</li>
+            </ul>
+
+        </div>
+
+        <!-- Consultoria -->
+
+        <div class="skill-card">
+
+            <h3>Consultoria em Tecnologia</h3>
+
+            <ul class="service-list">
+                <li>Consultoria para projetos digitais</li>
+                <li>Escolha de tecnologias</li>
+                <li>Arquitetura de software</li>
+                <li>Planejamento de soluções</li>
+                <li>Transformação Digital</li>
+                <li>Inovação e validação de ideias</li>
+            </ul>
+
+        </div>
+
+        <!-- Infraestrutura -->
+
+        <div class="skill-card">
+
+            <h3>Infraestrutura e Deploy</h3>
+
+            <ul class="service-list">
+                <li>Publicação de aplicações</li>
+                <li>Configuração de hospedagem</li>
+                <li>Configuração de domínio</li>
+                <li>SSL</li>
+                <li>Banco de Dados</li>
+                <li>Git e GitHub</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="tiapps">
+
+<div class="section-head">
+
+<span class="tag">07 — parceria</span>
+
+<h2>Soluções Empresariais</h2>
+
+</div>
+
+<p class="about-text">
+
+Além do desenvolvimento de software sob medida, atuo como parceiro da
+<strong>TiApps</strong>, oferecendo soluções completas de gestão empresarial.
+
+Essa parceria me permite atender empresas tanto com sistemas personalizados
+quanto com plataformas consolidadas, escolhendo a solução mais adequada para
+cada necessidade.
+
+</p>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+ <img
+        class="solution-image"
+        src="imagens/erp.png"
+        alt="Guappo ERP">
+
+<h3>Guappo ERP</h3>
+
+<p class="about-text">
+
+Controle financeiro, estoque, compras, vendas,
+faturamento, emissão fiscal e gestão integrada.
+
+</p>
+
+</div>
+
+<div class="skill-card">
+
+<img class="solution-image"
+     src="imagens/pdv.png"
+     alt="Guappo PDV">
+
+<h3>Guappo PDV</h3>
+
+<p class="about-text">
+
+Sistema para frente de caixa,
+emissão de NFC-e,
+PIX,
+cartões,
+controle de vendas
+e integração com o ERP.
+
+</p>
+
+</div>
+
+<div class="skill-card">
+
+<img class="solution-image"
+     src="imagens/plataforma.png"
+     alt="Força de Vendas">
+
+<h3>Ecomerce de vendas</h3>
+
+<p class="about-text">
+
+Apresente seus produtos em um e-commerce moderno, organizado e pronto para vender. Mais praticidade para o cliente e uma experiência de compra muito mais profissional.
+
+
+</p>
+
+</div>
+
+</div>
+
+<br><br>
+
+<div class="project-actions">
+
+<a
+href="https://wa.me/5527998242087"
+target="_blank"
+class="btn-project">
+
+Solicitar uma demonstração →
+
+</a>
+
+</div>
+
+</section>
+
+<section id="github">
+
+<div class="section-head">
+
+<span class="tag">08 — código</span>
+
+<h2>GitHub</h2>
+
+</div>
+
+<div class="github-card">
+
+<i class="devicon-github-original"></i>
+
+<h3>Veja meus projetos</h3>
+
+<p>
+
+Grande parte dos meus projetos pessoais, estudos e experimentos estão disponíveis no GitHub.
+
+Lá você poderá acompanhar minha evolução como desenvolvedor, explorar códigos, aplicações web e outras soluções desenvolvidas por mim.
+
+</p>
+
+<a
+
+class="github-button"
+
+href="https://github.com/Jadson2018"
+
+target="_blank">
+
+<i class="devicon-github-original"></i>
+
+Acessar GitHub
+
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:0;"><span class="tag">09 — próximo destino</span><h2 id="contato">Contato</h2></div>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:jadsondev2024@gmail.com">
+        <div class="contact-label">E-mail</div>
+        <div class="contact-value">jadsondev2024@gmail.com</div>
+      </a>
+      <a class="contact-item" href="tel:+5527998242087">
+        <div class="contact-label">Telefone</div>
+        <div class="contact-value">(27) 99824-2087</div>
+      </a>
+      <div class="contact-item" style="cursor:default;">
+        <div class="contact-label">Localização</div>
+        <div class="contact-value">Bairro Sernamby, São Mateus, ES</div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Jadson Costa de Amorim</div>
+  </div>
+</footer>
+
+</body>
+</html>
